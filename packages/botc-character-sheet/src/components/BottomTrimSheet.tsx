@@ -2,7 +2,7 @@ import { ComponentChildren } from "preact";
 import { normalizeColors, createGradient } from "../utils/colours";
 import "./BottomTrimSheet.css";
 import { PrintablePage } from "./PrintablePage";
-import { ScriptOptions } from "../types";
+import { COLOR_DARK_BROWN, ScriptOptions } from "../types";
 
 export type BottomTrimSheetProps = {
   options: ScriptOptions;
@@ -48,7 +48,14 @@ export const BottomTrimSheet = ({
                 src="/images/ccc-parchment.png"
                 alt="Community Created Content"
               />
-              <div className="info-author-credit">
+              <div
+                className="info-author-credit"
+                style={{
+                  ...(!options.useBlackForAbilityText && {
+                    color: COLOR_DARK_BROWN,
+                  }),
+                }}
+              >
                 <p>© Steven Medway bloodontheclocktower.com</p>
                 <p>Script template by John Forster ravenswoodstudio.xyz</p>
               </div>
