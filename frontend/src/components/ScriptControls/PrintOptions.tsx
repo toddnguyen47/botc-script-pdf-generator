@@ -1,9 +1,12 @@
-import { ScriptOptions } from "botc-character-sheet";
+import { PageDimensions, ScriptOptions } from "botc-character-sheet";
 import { Select, NumberInput } from "../ui";
 import { PaperType } from "../../types/options";
 
-function getPaperType(width: number): PaperType {
-  return width === 216 ? "Letter" : "A4";
+function getPaperType(dimension: PageDimensions): PaperType {
+  if (dimension.width === 210 && dimension.height === 297) {
+    return "A4";
+  }
+  return "Letter";
 }
 
 interface PrintOptionsProps {
@@ -15,7 +18,7 @@ interface PrintOptionsProps {
 }
 
 export function PrintOptions({ options, onOptionChange }: PrintOptionsProps) {
-  const paperType = getPaperType(options.dimensions.width);
+  const paperType = getPaperType(options.dimensions);
 
   const handlePaperChange = (paper: PaperType) => {
     if (paper === "A4") {
