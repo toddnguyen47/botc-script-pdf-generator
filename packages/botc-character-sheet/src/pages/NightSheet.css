@@ -9,6 +9,11 @@
   font-family: Dumbledor, serif;
   font-size: 19.8pt;
   margin: 0;
+
+  background: var(--header-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .night-sheet-heading .script-title {

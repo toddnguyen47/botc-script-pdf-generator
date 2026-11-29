@@ -2,7 +2,7 @@ import { ComponentChildren } from "preact";
 import { normalizeColors, createGradient } from "../utils/colours";
 import "./BottomTrimSheet.css";
 import { PrintablePage } from "./PrintablePage";
-import { COLOR_BLACK, ScriptOptions } from "../types";
+import { ScriptOptions } from "../types";
 
 export type BottomTrimSheetProps = {
   options: ScriptOptions;
@@ -32,9 +32,6 @@ export const BottomTrimSheet = ({
           "--title-margin-top": `${options.titleStyle.marginTop}mm`,
           "--title-margin-bottom": `${options.titleStyle.marginBottom}mm`,
           "--icon-scale": options.iconScale.toString(),
-          ...(options.useBlackForAbilityText && {
-            color: COLOR_BLACK,
-          }),
         }}
       >
         <img
