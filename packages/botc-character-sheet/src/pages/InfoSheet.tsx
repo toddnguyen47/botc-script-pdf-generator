@@ -1,6 +1,11 @@
 import { BottomTrimSheet } from "../components/BottomTrimSheet";
 import { PlayerCount } from "../components/PlayerCount";
-import { NightOrderEntry, ResolvedCharacter, ScriptOptions } from "../types";
+import {
+  COLOR_DARK_BROWN,
+  NightOrderEntry,
+  ResolvedCharacter,
+  ScriptOptions,
+} from "../types";
 import { FabledOrLoric } from "../utils/fabledOrLoric";
 import { getImageSrc } from "../utils/nightOrder";
 import "./InfoSheet.css";
@@ -36,7 +41,14 @@ export const InfoSheet = ({
         <div className="info-sheet-heading">
           <h3 className="script-title">{title}</h3>
         </div>
-        <div className="info-sheet-content">
+        <div
+          className="info-sheet-content"
+          style={{
+            ...(!options.useBlackForAbilityText && {
+              color: COLOR_DARK_BROWN,
+            }),
+          }}
+        >
           {displayNightOrder && !!firstNightOrder?.length && (
             <>
               <h4 className="info-sheet-section-title">First Night</h4>

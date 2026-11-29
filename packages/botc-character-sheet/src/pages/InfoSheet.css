@@ -31,6 +31,7 @@
 .info-sheet-content {
   display: flex;
   flex-direction: column;
+  color: #000;
 }
 
 .info-sheet-content h4 {

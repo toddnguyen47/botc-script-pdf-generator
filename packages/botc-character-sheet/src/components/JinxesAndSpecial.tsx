@@ -1,4 +1,4 @@
-import { COLOR_BLACK, Jinx, ResolvedCharacter } from "../types";
+import { COLOR_DARK_BROWN, Jinx, ResolvedCharacter } from "../types";
 import { teamColours } from "../utils/colours";
 import { FabledOrLoric } from "../utils/fabledOrLoric";
 import { getImageUrl, getGenericIconUrl } from "../utils/scriptUtils";
@@ -190,8 +190,8 @@ const JinxItem = ({
       <p
         className="jinx-text"
         style={{
-          ...(useBlackForAbilityText && {
-            color: COLOR_BLACK,
+          ...(!useBlackForAbilityText && {
+            color: COLOR_DARK_BROWN,
           }),
         }}
       >
@@ -231,8 +231,8 @@ function FabledLoricItem({
         <p
           className="jinx-text loric-text"
           style={{
-            ...(useBlackForAbilityText && {
-              color: COLOR_BLACK,
+            ...(!useBlackForAbilityText && {
+              color: COLOR_DARK_BROWN,
             }),
           }}
         >
