@@ -8,6 +8,7 @@ import {
 import "./CharacterSheet.css";
 import {
   CharacterNameReplacement,
+  COLOR_DARK_BROWN,
   GroupedCharacters,
   Jinx,
   ScriptOptions,
@@ -199,10 +200,24 @@ export function CharacterSheet({
                     src="/images/ccc-parchment.png"
                     alt="Community Created Content"
                   />
-                  <div className="not-first-night">
+                  <div
+                    className="not-first-night"
+                    style={{
+                      ...(!options.useBlackForAbilityText && {
+                        color: COLOR_DARK_BROWN,
+                      }),
+                    }}
+                  >
                     <span className="asterisk">*</span>Not the first night
                   </div>
-                  <div className="author-credit">
+                  <div
+                    className="author-credit"
+                    style={{
+                      ...(!options.useBlackForAbilityText && {
+                        color: COLOR_DARK_BROWN,
+                      }),
+                    }}
+                  >
                     <p>© Steven Medway bloodontheclocktower.com</p>
                     <p>Script template by John Forster ravenswoodstudio.xyz</p>
                   </div>

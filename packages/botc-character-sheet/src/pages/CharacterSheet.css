@@ -509,8 +509,8 @@
   text-align: center;
   font-family: "PT Serif", "Goudy Old Style", "Goudy", Georgia, serif;
   font-size: 9pt;
-  color: #b34d00;
-  opacity: 0.7;
+  color: #000;
+  /* opacity: 0.7; */
   margin-top: 3mm;
 
   display: grid;
@@ -546,8 +546,8 @@
   /* right: 3mm; */
   font-family: "Goudy Old Style", "Goudy", Georgia, serif;
   font-size: 9.1pt;
-  color: #b34d00;
-  opacity: 0.6;
+  color: #000;
+  /* opacity: 0.6; */
   text-align: right;
   /* padding: var(--print-bleed); */
   justify-self: end;

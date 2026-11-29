@@ -76,7 +76,7 @@ export function CharacterSheetOptions({
       />
 
       <Toggle
-        label="Use Dark Gray for Ability Text"
+        label="Use Black Ink for Ability Text"
         checked={options.useBlackForAbilityText}
         onChange={(value) => onOptionChange("useBlackForAbilityText", value)}
       />
