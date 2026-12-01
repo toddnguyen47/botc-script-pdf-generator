@@ -349,7 +349,7 @@
 .character-ability {
   --min-character-ability-font-size: 8pt;
   font-family:
-    "Figtree", "Trade Gothic", "Trade Gothic Next", "Helvetica Neue", Arial,
+    "Cabin", "Trade Gothic", "Trade Gothic Next", "Helvetica Neue", Arial,
     sans-serif;
   font-size: calc(
     var(--min-character-ability-font-size) *
@@ -650,7 +650,7 @@
 
 .jinx-text {
   font-family:
-    "Figtree", "Trade Gothic", "Trade Gothic Next", "Helvetica Neue", Arial,
+    "Cabin", "Trade Gothic", "Trade Gothic Next", "Helvetica Neue", Arial,
     sans-serif;
   font-size: 7.5pt;
   margin: 0 0 0 1mm;
