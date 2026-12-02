@@ -36,10 +36,17 @@ export function darken(color: string, darkenFactor: number) {
 }
 
 export const teamColours: Record<CharacterTeam, string> = {
-  townsfolk: "#00469e",
-  outsider: "#00469e",
-  minion: "#580709",
-  demon: "#580709",
+  // -- OLD COLORS --
+  // townsfolk: "#00469e",
+  // outsider: "#00469e",
+  // minion: "#580709",
+  // demon: "#580709",
+  // -- COLORS OBTAINED FROM ICON --
+  townsfolk: "#02409D",
+  outsider: "#02409D",
+  minion: "#771219",
+  demon: "#771219",
+  // -- OTHER COLORS --
   fabled: "#6b5f05ff",
   traveller: "#390758ff",
   loric: "#1f5807",
