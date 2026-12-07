@@ -17,6 +17,7 @@ export const BottomTrimSheet = ({
   const colors = normalizeColors(color);
   const gradient = createGradient(colors, 20);
   // const overlayBackground = createOverlayBackground(color, 180);
+  const chosenColor = colors.length === 0 ? "#000" : colors[0];
 
   return (
     <PrintablePage dimensions={dimensions}>
@@ -24,6 +25,7 @@ export const BottomTrimSheet = ({
         className="bottom-trim-sheet"
         style={{
           transform: includeMargins ? "scale(0.952)" : undefined,
+          "--chosen-color": chosenColor,
           "--header-gradient": gradient,
           "--title-font": options.titleStyle.font,
           "--title-letter-spacing": `${options.titleStyle.letterSpacing}mm`,

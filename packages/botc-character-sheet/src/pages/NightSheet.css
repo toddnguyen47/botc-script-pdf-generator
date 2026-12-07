@@ -6,14 +6,16 @@
 }
 
 .night-sheet-heading .night-title {
-  font-family: Dumbledor, serif;
-  font-size: 19.8pt;
+  font-family: "Norican", serif;
+  /* font-size: 19.8pt; */
+  font-size: 20pt;
   margin: 0;
+  color: var(--chosen-color);
 
-  background: var(--header-gradient);
+  /* background: var(--header-gradient);
   background-clip: text;
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  -webkit-text-fill-color: transparent; */
 }
 
 .night-sheet-heading .script-title {
