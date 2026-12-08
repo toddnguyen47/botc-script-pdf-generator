@@ -30,7 +30,7 @@
 .sheet-backing h1 {
   font-family: var(--title-font), serif;
   mix-blend-mode: normal;
-  font-weight: 100;
+  /* font-weight: 100; */
   font-size: 85pt;
   color: #ae9d7f;
   text-wrap: wrap;

@@ -121,7 +121,6 @@
 } */
 
 .sheet-header span {
-  font-weight: lighter;
   letter-spacing: var(--title-letter-spacing);
   word-spacing: var(--title-word-spacing);
   line-height: var(--title-line-height);
@@ -136,7 +135,8 @@
   filter: drop-shadow(2px 0px 0px #cb8b); */
 
   font-family: var(--title-font), serif;
-  font-weight: 100;
+  /* font-weight: lighter; */
+  /* font-weight: 100; */
   /* font-size: 39.7pt; */
   font-size: var(--title-font-size);
   /* padding: 4mm 8mm;

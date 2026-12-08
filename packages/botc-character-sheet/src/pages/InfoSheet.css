@@ -7,7 +7,7 @@
 
 .info-sheet-heading .script-title {
   font-family: var(--title-font), serif;
-  font-weight: lighter;
+  /* font-weight: lighter; */
 
   /* background: var(--header-gradient);
   background-clip: text;
@@ -39,7 +39,7 @@
   font-family: "Dumbledor", serif;
   font-size: 14.2pt;
   margin: 2mm 0;
-  font-weight: lighter;
+  /* font-weight: lighter; */
 }
 
 .info-sheet-content h5 {

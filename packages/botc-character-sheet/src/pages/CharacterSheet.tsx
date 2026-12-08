@@ -239,7 +239,7 @@ function Header({
   title,
   author,
   logo,
-  solidHeader = false,
+  // solidHeader = false,
 }: {
   showSwirls: boolean;
   showTitle: boolean;
