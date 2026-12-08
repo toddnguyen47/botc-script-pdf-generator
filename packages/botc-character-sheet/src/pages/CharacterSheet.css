@@ -123,16 +123,18 @@
 .sheet-header span {
   font-weight: lighter;
   letter-spacing: var(--title-letter-spacing);
-  filter: drop-shadow(2px 0px 0px #cb8b);
   word-spacing: var(--title-word-spacing);
   line-height: var(--title-line-height);
   margin-top: var(--title-margin-top);
   margin-bottom: var(--title-margin-bottom);
 
-  background: var(--header-gradient);
+  /* background: var(--header-gradient);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(2px 0px 0px #cb8b); */
+
   font-family: var(--title-font), serif;
   font-weight: 100;
   /* font-size: 39.7pt; */
@@ -140,7 +142,6 @@
   /* padding: 4mm 8mm;
   margin-left: -8mm;
   margin-right: -8mm; */
-  mix-blend-mode: multiply;
 }
 
 .swirl-divider {
@@ -186,6 +187,7 @@
   align-items: center;
   justify-content: center;
   gap: 2mm;
+  color: var(--chosen-color);
 }
 
 /* .sheet-header-text .sheet-author {

@@ -89,6 +89,7 @@ export function CharacterSheet({
     .filter(Boolean)
     .join(" ");
   const jinxesOrLoricExists = jinxes.length > 0 || fabledOrLoric.length > 0;
+  const chosenColor = colors.length === 0 ? "#000" : colors[0];
 
   return (
     <PrintablePage dimensions={dimensions}>
@@ -97,6 +98,7 @@ export function CharacterSheet({
         id="character-sheet"
         style={
           {
+            "--chosen-color": chosenColor,
             "--header-gradient": gradient,
             "--sidebar-width": options.teensy ? "10mm" : "15mm",
             "--title-font": options.titleStyle.font,
@@ -264,9 +266,9 @@ function Header({
         {logo && <img className="script-logo" src={logo}></img>}
         <div
           className="sheet-header-text"
-          style={{
-            mixBlendMode: solidHeader ? "normal" : "multiply",
-          }}
+          // style={{
+          //   mixBlendMode: solidHeader ? "normal" : "multiply",
+          // }}
         >
           {showTitle && <span>{title}</span>}
           {author && (

@@ -22,11 +22,13 @@
   font-family: var(--title-font), serif;
   font-weight: lighter;
 
-  background: var(--header-gradient);
+  /* background: var(--header-gradient);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0.2mm 0.1mm 0 #000d) drop-shadow(0mm 0mm 0.1mm #0008); */
 
+  color: var(--chosen-color);
   font-size: 31.2pt;
   line-height: var(--title-line-height);
   margin: calc(-7mm + var(--title-margin-top)) -7mm
@@ -37,7 +39,6 @@
   text-align: center;
   letter-spacing: var(--title-letter-spacing);
   word-spacing: var(--title-word-spacing);
-  filter: drop-shadow(0.2mm 0.1mm 0 #000d) drop-shadow(0mm 0mm 0.1mm #0008);
 }
 
 .night-sheet-order {
