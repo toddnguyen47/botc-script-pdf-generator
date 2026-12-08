@@ -39,7 +39,7 @@ export const InfoSheet = ({
     <>
       <BottomTrimSheet options={options}>
         <div className="info-sheet-heading">
-          <h3 className="script-title">{title}</h3>
+          <div className="script-title">{title}</div>
         </div>
         <div
           className="info-sheet-content"

@@ -37,8 +37,8 @@ export const NightSheet = ({
       {firstNightOrder && (
         <BottomTrimSheet options={options}>
           <div className="night-sheet-heading">
-            <h3 className="night-title">First Night</h3>
-            <h3 className="script-title">{title}</h3>
+            <div className="night-title">First Night</div>
+            <div className="script-title">{title}</div>
           </div>
           <div className="night-sheet-order">
             {firstNightOrder.map((reminder) => (
@@ -59,8 +59,8 @@ export const NightSheet = ({
       {otherNightOrder && (
         <BottomTrimSheet options={options}>
           <div className="night-sheet-heading">
-            <h3 className="night-title">Other Nights</h3>
-            <h3 className="script-title">{title}</h3>
+            <div className="night-title">Other Nights</div>
+            <div className="script-title">{title}</div>
           </div>
           <div className="night-sheet-order">
             {otherNightOrder.map((reminder) => (
