@@ -86,9 +86,9 @@ def generate_reminder_and_edition(
     result = []
     with open(input_file, "r") as file:
         json_file = json.load(file)
-        for id in json_file:
-            if isinstance(id, str):
-                role_json_object = role_by_id_dict.get(id)
+        for role_id in json_file:
+            if isinstance(role_id, str):
+                role_json_object = role_by_id_dict.get(role_id)
                 if role_json_object:
                     reminder_list = _get_reminders(role_json_object)
                     edition = role_json_object.get("edition")
@@ -102,7 +102,6 @@ def generate_reminder_and_edition(
 def _get_reminders(role_json_object: dict) -> list:
     reminders = role_json_object.get("reminders") or []
     reminders_global = role_json_object.get("remindersGlobal") or []
-
     return reminders + reminders_global
 
 
