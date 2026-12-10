@@ -68,8 +68,6 @@ def generate_reminder(
     with open(input_file, "r") as file:
         lines = file.read().split("\n")
         lines = [e for e in lines if e]
-        if is_sorted:
-            lines.sort()
         for line in lines:
             if line:
                 input_role = line.split(":")[0]
@@ -78,19 +76,14 @@ def generate_reminder(
                     reminder_list = _get_reminders(role_json_object)
                     role_data = f"{len(reminder_list)}, {reminder_list}"
                     result.append((line, role_data))
-    max_length = max(len(res[0]) for res in result)
-    result_list = []
-    for res in result:
-        role_name, role_data = res
-        str1 = f"{role_name:<{max_length}} : {role_data}"
-        result_list.append(str1)
+    result_list = _format_output(result, is_sorted)
     _write_output(result_list, output_file)
 
 
 def generate_reminder_and_edition(
     role_by_id_dict: dict, input_file: str, output_file: str, is_sorted: bool
 ):
-    result = {}
+    result = []
     with open(input_file, "r") as file:
         json_file = json.load(file)
         for id in json_file:
@@ -101,17 +94,8 @@ def generate_reminder_and_edition(
                     edition = role_json_object.get("edition")
                     name = role_json_object.get("name")
                     role_data = f"{edition}, {len(reminder_list)}, {reminder_list}"
-                    result[name] = (name, role_data)
-
-    normalized_keys = result.keys()
-    if is_sorted:
-        normalized_keys = sorted(result.keys())
-    max_length = max(len(key) for key in normalized_keys)
-    result_list = []
-    for key in normalized_keys:
-        role_name, role_data = result[key]
-        str1 = f"{role_name:<{max_length}} : {role_data}"
-        result_list.append(str1)
+                    result.append((name, role_data))
+    result_list = _format_output(result, is_sorted)
     _write_output(result_list, output_file)
 
 
@@ -120,6 +104,20 @@ def _get_reminders(role_json_object: dict) -> list:
     reminders_global = role_json_object.get("remindersGlobal") or []
 
     return reminders + reminders_global
+
+
+def _format_output(result: list[tuple[str, str]], is_sorted: bool) -> list:
+    if is_sorted:
+        result.sort(key=lambda item: item[0])
+
+    if not result:
+        return []
+
+    max_length = max(len(role_name) for role_name, _ in result)
+
+    return [
+        f"{role_name:<{max_length}} : {role_data}" for role_name, role_data in result
+    ]
 
 
 def _write_output(result: list, output_file: str):
