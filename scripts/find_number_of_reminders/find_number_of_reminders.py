@@ -73,7 +73,7 @@ def generate_reminder(
         for line in lines:
             if line:
                 input_role = line.split(":")[0]
-                role_json_object = role_by_name_dict[input_role]
+                role_json_object = role_by_name_dict.get(input_role)
                 if role_json_object:
                     reminder_list = _get_reminders(role_json_object)
                     new_line = f"{input_role}: {len(reminder_list)}, {reminder_list}"
@@ -89,7 +89,7 @@ def generate_reminder_and_edition(
         json_file = json.load(file)
         for id in json_file:
             if isinstance(id, str):
-                role_json_object = role_by_id_dict[id]
+                role_json_object = role_by_id_dict.get(id)
                 if role_json_object:
                     reminder_list = _get_reminders(role_json_object)
                     edition = role_json_object.get("edition")
