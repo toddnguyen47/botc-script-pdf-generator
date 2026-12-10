@@ -78,12 +78,8 @@ def generate_reminder(
                     reminder_list = _get_reminders(role_json_object)
                     new_line = f"{input_role}: {len(reminder_list)}, {reminder_list}"
                     result.append(new_line)
-    if output_file:
-        with open(output_file, "w") as outfile:
-            for res in result:
-                outfile.write(res + "\n")
-    else:
-        print(result)
+    _write_output(result, output_file)
+
 
 def generate_reminder_and_edition(
     role_by_id_dict: dict, input_file: str, output_file: str, is_sorted: bool
@@ -98,20 +94,17 @@ def generate_reminder_and_edition(
                     reminder_list = _get_reminders(role_json_object)
                     edition = role_json_object.get("edition")
                     name = role_json_object.get("name")
-                    new_line = f"{name}: {edition}, {len(reminder_list)}, {reminder_list}"
+                    new_line = (
+                        f"{name}: {edition}, {len(reminder_list)}, {reminder_list}"
+                    )
                     result[name] = new_line
 
     normalized_keys = result.keys()
     if is_sorted:
         normalized_keys = sorted(result.keys())
-   
-    if output_file:
-        with open(output_file, "w") as outfile:
-            for key in normalized_keys:
-                res = result[key]
-                outfile.write(res + "\n")
-    else:
-        print(result)
+    result_list = [result[key] for key in normalized_keys]
+    _write_output(result_list, output_file)
+
 
 def _get_reminders(role_json_object: dict) -> list:
     reminders = role_json_object.get("reminders") or []
@@ -120,13 +113,25 @@ def _get_reminders(role_json_object: dict) -> list:
     return reminders + reminders_global
 
 
+def _write_output(result: list, output_file: str):
+    if output_file:
+        with open(output_file, "w") as outfile:
+            outfile.write("\n".join(result) + "\n")
+    else:
+        print(result)
+
+
 if __name__ == "__main__":
     parser = generate_argparse()
     args = parser.parse_args()
 
     role_tuples = generate_role_by_name_dict(args.path_role_json)
     role_by_id, role_by_name = role_tuples
-    if (args.path_to_role):
-        generate_reminder(role_by_name, args.path_to_role, args.output_file, args.is_sorted)
-    elif (args.path_to_script):
-        generate_reminder_and_edition(role_by_id, args.path_to_script, args.output_file, args.is_sorted)
+    if args.path_to_role:
+        generate_reminder(
+            role_by_name, args.path_to_role, args.output_file, args.is_sorted
+        )
+    elif args.path_to_script:
+        generate_reminder_and_edition(
+            role_by_id, args.path_to_script, args.output_file, args.is_sorted
+        )
