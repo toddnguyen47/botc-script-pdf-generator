@@ -94,15 +94,18 @@ def generate_reminder_and_edition(
                     reminder_list = _get_reminders(role_json_object)
                     edition = role_json_object.get("edition")
                     name = role_json_object.get("name")
-                    new_line = (
-                        f"{name}: {edition}, {len(reminder_list)}, {reminder_list}"
-                    )
-                    result[name] = new_line
+                    role_data = f"{edition}, {len(reminder_list)}, {reminder_list}"
+                    result[name] = (name, role_data)
 
     normalized_keys = result.keys()
     if is_sorted:
         normalized_keys = sorted(result.keys())
-    result_list = [result[key] for key in normalized_keys]
+    max_length = max(len(key) for key in normalized_keys)
+    result_list = []
+    for key in normalized_keys:
+        role_name, role_data = result[key]
+        res = f"{role_name:<{max_length}} : {role_data}"
+        result_list.append(res)
     _write_output(result_list, output_file)
 
 
