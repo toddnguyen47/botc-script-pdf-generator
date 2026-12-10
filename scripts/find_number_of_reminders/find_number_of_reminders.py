@@ -75,9 +75,7 @@ def generate_reminder(
                 input_role = line.split(":")[0]
                 role_json_object = role_by_name_dict[input_role]
                 if role_json_object:
-                    reminder_list: list = role_json_object.get("reminders")
-                    if "remindersGlobal" in role_json_object:
-                        reminder_list.extend(role_json_object.get("remindersGlobal"))
+                    reminder_list = _get_reminders(role_json_object)
                     new_line = f"{input_role}: {len(reminder_list)}, {reminder_list}"
                     result.append(new_line)
     if output_file:
@@ -97,9 +95,7 @@ def generate_reminder_and_edition(
             if isinstance(id, str):
                 role_json_object = role_by_id_dict[id]
                 if role_json_object:
-                    reminder_list: list = role_json_object.get("reminders")
-                    if "remindersGlobal" in role_json_object:
-                        reminder_list.extend(role_json_object.get("remindersGlobal"))
+                    reminder_list = _get_reminders(role_json_object)
                     edition = role_json_object.get("edition")
                     name = role_json_object.get("name")
                     new_line = f"{name}: {edition}, {len(reminder_list)}, {reminder_list}"
@@ -116,6 +112,12 @@ def generate_reminder_and_edition(
                 outfile.write(res + "\n")
     else:
         print(result)
+
+def _get_reminders(role_json_object: dict) -> list:
+    reminders = role_json_object.get("reminders") or []
+    reminders_global = role_json_object.get("remindersGlobal") or []
+
+    return reminders + reminders_global
 
 
 if __name__ == "__main__":
