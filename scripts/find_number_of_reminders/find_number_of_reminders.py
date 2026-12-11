@@ -74,7 +74,7 @@ def generate_reminder(
                 role_json_object = role_by_name_dict.get(input_role)
                 if role_json_object:
                     reminder_list = _get_reminders(role_json_object)
-                    role_data = f"{len(reminder_list)}, {reminder_list}"
+                    role_data = f": {len(reminder_list)}, {reminder_list}"
                     result.append((line, role_data))
     result_list = _format_output(result, is_sorted)
     _write_output(result_list, output_file)
@@ -92,8 +92,10 @@ def generate_reminder_and_edition(
                 if role_json_object:
                     reminder_list = _get_reminders(role_json_object)
                     edition = role_json_object.get("edition")
-                    name = role_json_object.get("name")
-                    role_data = f"{edition}, {len(reminder_list)}, {reminder_list}"
+                    name = f"* {role_json_object.get('name')}"
+                    role_data = f"""
+    * {edition}
+    * {len(reminder_list)}, {reminder_list}"""
                     result.append((name, role_data))
     result_list = _format_output(result, is_sorted)
     _write_output(result_list, output_file)
@@ -112,11 +114,7 @@ def _format_output(result: list[tuple[str, str]], is_sorted: bool) -> list:
     if not result:
         return []
 
-    max_length = max(len(role_name) for role_name, _ in result)
-
-    return [
-        f"{role_name:<{max_length}} : {role_data}" for role_name, role_data in result
-    ]
+    return [f"{role_name}{role_data}" for role_name, role_data in result]
 
 
 def _write_output(result: list, output_file: str):
