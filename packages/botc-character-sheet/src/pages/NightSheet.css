@@ -75,9 +75,10 @@
 
 .night-sheet-entry .reminder-text {
   /* border-left: 1px solid #b85b21; */
+  --reminder-text-text-indent: 1.5em;
   flex: 1;
-  padding-left: calc(3mm + 1.2em);
-  text-indent: -1.2em;
+  padding-left: calc(3mm + var(--reminder-text-text-indent));
+  text-indent: calc(-1 * var(--reminder-text-text-indent));
 }
 
 .night-sheet-entry p {
