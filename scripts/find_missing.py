@@ -1,3 +1,4 @@
+
 """
 usage:
 uv run find_missing.py \
@@ -176,8 +177,8 @@ def main():
                 }
             )
 
-    # Build possible replacements, ranked by fuzzy match percentage.
-    # Match percentages are used internally and omitted from the output.
+    # Build possible replacements.
+    # Team priority is strict; fuzzy matching only sorts within each team.
     can_replace = {}
 
     for role_id in missing_roles:
@@ -186,59 +187,34 @@ def main():
 
         suggestions = []
 
-        missing_team = missing_role["team"]
+        # Process teams in priority order.
+        for preferred_team in TEAM_GROUPS[missing_role["team"]]:
+            team_suggestions = []
 
-        # Matching team group first, Travelers last.
-        preferred_teams = TEAM_GROUPS[missing_team]
-        regular_teams = tuple(team for team in preferred_teams if team != "traveller")
-
-        for preferred_team in regular_teams:
             for available_role in available[preferred_team]:
                 if not can_replace_role(missing_role, available_role):
                     continue
 
-                suggestions.append(
+                team_suggestions.append(
                     {
                         "name": available_role["name"],
                         "matchPercentage": get_match_percentage(
                             missing_role["description"],
                             available_role["description"],
                         ),
-                        "isTraveller": False,
+                        "isTraveller": preferred_team == "traveller",
                     }
                 )
 
-        # Sort regular team candidates by fuzzy match.
-        suggestions.sort(
-            key=lambda suggestion: suggestion["matchPercentage"],
-            reverse=True,
-        )
-
-        # Add Travelers afterward, also sorted by fuzzy match.
-        traveller_suggestions = []
-
-        for available_role in available["traveller"]:
-            if not can_replace_role(missing_role, available_role):
-                continue
-
-            traveller_suggestions.append(
-                {
-                    "name": available_role["name"],
-                    "matchPercentage": get_match_percentage(
-                        missing_role["description"],
-                        available_role["description"],
-                    ),
-                    "isTraveller": True,
-                }
+            # Sort candidates within this team only.
+            team_suggestions.sort(
+                key=lambda suggestion: suggestion["matchPercentage"],
+                reverse=True,
             )
 
-        traveller_suggestions.sort(
-            key=lambda suggestion: suggestion["matchPercentage"],
-            reverse=True,
-        )
+            suggestions.extend(team_suggestions)
 
-        suggestions.extend(traveller_suggestions)
-
+        # Match percentages are used internally and omitted from output.
         can_replace[missing_name] = {
             "numberOfReminders": missing_role["numberOfReminders"],
             "available": [suggestion["name"] for suggestion in suggestions],
@@ -269,21 +245,21 @@ def main():
             used_available.add(replacement)
 
     # Keep the output's available section concise.
-    available_output = {
-        team: [
-            {
-                "name": role["name"],
-                "numberOfReminders": role["numberOfReminders"],
-            }
-            for role in team_roles
-        ]
-        for team, team_roles in available.items()
-    }
+    # available_output = {
+    #     team: [
+    #         {
+    #             "name": role["name"],
+    #             "numberOfReminders": role["numberOfReminders"],
+    #         }
+    #         for role in team_roles
+    #     ]
+    #     for team, team_roles in available.items()
+    # }
 
     output = {
         "replacements": replacements,
         "possibleReplacements": can_replace,
-        "available": available_output,
+        # "available": available_output,
     }
 
     with open(args.output, "w", encoding="utf-8") as f:
