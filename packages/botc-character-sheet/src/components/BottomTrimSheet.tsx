@@ -58,7 +58,6 @@ export const BottomTrimSheet = ({
                   }),
                 }}
               >
-                <p>© Steven Medway bloodontheclocktower.com</p>
                 <p>Script template by John Forster ravenswoodstudio.xyz</p>
               </div>
               {/* <div className="info-footer-background"></div> */}
