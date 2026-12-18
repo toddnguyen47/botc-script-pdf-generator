@@ -56,7 +56,7 @@
 .reminder-name {
   font-family: "PT Serif", "Goudy Old Style", "Goudy", Georgia, serif;
   font-weight: 700;
-  font-size: calc(var(--nightsheet-font-size) * 0.95);
+  font-size: calc(var(--nightsheet-font-size));
 }
 
 .night-sheet-entry .reminder-name {
