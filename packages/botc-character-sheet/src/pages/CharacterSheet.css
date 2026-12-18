@@ -351,8 +351,8 @@
 .character-ability {
   --min-character-ability-font-size: 8pt;
   font-family:
-    "Fira Sans", "Trade Gothic", "Trade Gothic Next", "Helvetica Neue", Arial,
-    sans-serif;
+    "Public Sans", "Fira Sans", "Trade Gothic", "Trade Gothic Next",
+    "Helvetica Neue", Arial, sans-serif;
   font-size: calc(
     var(--min-character-ability-font-size) *
       (1 + (var(--font-size-step-percentage) * 3))
@@ -652,8 +652,8 @@
 
 .jinx-text {
   font-family:
-    "Fira Sans", "Trade Gothic", "Trade Gothic Next", "Helvetica Neue", Arial,
-    sans-serif;
+    "Public Sans", "Fira Sans", "Trade Gothic", "Trade Gothic Next",
+    "Helvetica Neue", Arial, sans-serif;
   font-size: 7.5pt;
   margin: 0 0 0 1mm;
   color: #000;
