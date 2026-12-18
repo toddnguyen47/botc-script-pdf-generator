@@ -87,6 +87,7 @@ export interface ScriptOptions {
   teensy: boolean;
   characterSheetFontSizeStepPercent: number;
   nightSheetFontSizePoint: number;
+  nightSheetEntryGap: number;
 }
 
 export interface ParsedScript {

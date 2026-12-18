@@ -30,7 +30,8 @@ export const NightSheet = ({
     <div
       style={
         {
-          "--nightsheet-font-size": `${options.nightSheetFontSizePoint}pt`,
+          "--night-sheet-font-size": `${options.nightSheetFontSizePoint}pt`,
+          "--night-sheet-entry-gap": `${options.nightSheetEntryGap}mm`,
         } as CSSProperties
       }
     >

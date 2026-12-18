@@ -123,4 +123,5 @@ export const DEFAULT_OPTIONS: ScriptOptions = {
   teensy: false,
   characterSheetFontSizeStepPercent: 6,
   nightSheetFontSizePoint: 10,
+  nightSheetEntryGap: 3,
 };

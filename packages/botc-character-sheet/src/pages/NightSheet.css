@@ -44,19 +44,19 @@
 .night-sheet-order {
   display: flex;
   flex-direction: column;
-  gap: 2mm;
+  gap: var(--night-sheet-entry-gap);
 }
 
 .night-sheet-entry {
   display: flex;
-  align-items: center;
+  /* align-items: center; */
   /* min-height: 9mm; */
 }
 
 .reminder-name {
   font-family: "PT Serif", "Goudy Old Style", "Goudy", Georgia, serif;
   font-weight: 700;
-  font-size: calc(var(--nightsheet-font-size));
+  font-size: calc(var(--night-sheet-font-size));
 }
 
 .night-sheet-entry .reminder-name {
@@ -69,7 +69,7 @@
   font-family:
     "Public Sans", "Fira Sans", "Trade Gothic", "Trade Gothic Next",
     "Helvetica Neue", Arial, sans-serif;
-  font-size: var(--nightsheet-font-size);
+  font-size: var(--night-sheet-font-size);
   line-height: 1.15; /* To match Google Docs and Microsoft Word default line height */
 }
 

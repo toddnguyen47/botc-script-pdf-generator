@@ -13,11 +13,12 @@ export function NightSheetOptions({
   onOptionChange,
 }: NightSheetOptionsProps) {
   return (
-    <div>
+    <>
       <div className="form-control">
-        <label className="form-control-label">
+        <label className="form-control-label" for="night-sheet-font-size">
           <span className="form-control-text">Font Size (in points)</span>
           <input
+            id="night-sheet-font-size"
             type="number"
             min="8"
             max="14"
@@ -34,6 +35,29 @@ export function NightSheetOptions({
           />
         </label>
       </div>
-    </div>
+      <div className="form-control">
+        <label className="form-control-label" for="night-sheet-entry-gap">
+          <span className="form-control-text">
+            Gap between night entries (in mm)
+          </span>
+          <input
+            id="night-sheet-entry-gap"
+            type="number"
+            min="1"
+            max="10"
+            step="0.1"
+            value={options.nightSheetEntryGap}
+            placeholder="Gap between night entries (in mm)"
+            onChange={(val) =>
+              onOptionChange(
+                "nightSheetEntryGap",
+                Number(val.currentTarget.value),
+              )
+            }
+            className="text-input"
+          />
+        </label>
+      </div>
+    </>
   );
 }
