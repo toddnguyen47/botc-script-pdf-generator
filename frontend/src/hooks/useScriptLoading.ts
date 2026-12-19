@@ -163,7 +163,12 @@ export function useScriptLoading(
       if (alreadyParsedScript == null) {
         console.error("No parsed script yet. Upload a script first");
       } else {
-        loadCharacterNameReplacementData(json);
+        const data = json as CharacterNameReplacementData;
+        if (data.replacements === undefined) {
+          alert("wrong replacement data");
+          return;
+        }
+        loadCharacterNameReplacementData(data);
       }
     };
     handleJsonFileUpload(event, handler);
