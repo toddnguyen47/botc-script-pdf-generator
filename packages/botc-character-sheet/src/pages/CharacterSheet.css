@@ -593,6 +593,10 @@
   width: 100%;
 }
 
+.jinxes-one-column {
+  gap: 2mm;
+}
+
 .jinxes-two-columns {
   flex-direction: row;
   gap: 3mm;

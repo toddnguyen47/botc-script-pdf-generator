@@ -137,7 +137,7 @@ export function JinxesAndSpecial({
           <div className="jinx-column">{...rightColumn}</div>
         </div>
       ) : (
-        <div className="jinxes-list">{...leftColumn}</div>
+        <div className="jinxes-list jinxes-one-column">{...leftColumn}</div>
       )}
     </div>
   );
