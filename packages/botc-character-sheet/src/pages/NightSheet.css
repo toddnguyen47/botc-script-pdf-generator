@@ -70,7 +70,7 @@
     "Schibsted Grotesk", "Public Sans", "Fira Sans", "Trade Gothic",
     "Trade Gothic Next", "Helvetica Neue", Arial, sans-serif;
   font-size: var(--night-sheet-font-size);
-  line-height: 1.15; /* To match Google Docs and Microsoft Word default line height */
+  line-height: 1.2;
 }
 
 .night-sheet-entry .reminder-text {
