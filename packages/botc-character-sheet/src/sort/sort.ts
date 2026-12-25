@@ -3,20 +3,45 @@
  * Obtained from https://bloodontheclocktower.com/blogs/news/sort-order-sao-update
  */
 
-import { OfficialCharacterID, Script } from "botc-script-checker";
+import {
+  OfficialCharacterID,
+  Script,
+  ScriptCharacter,
+  ScriptElement,
+} from "botc-script-checker";
 import { getRolesAsync } from "../data/roles";
 import { ResolvedCharacter } from "../types";
 import { groupCharactersByTeam } from "../utils/scriptUtils";
 
 export async function sortSao(input: Script): Promise<Script> {
   const roles = await getRolesAsync();
-  const inputResolvedChaaracters = input
-    .filter((elem) => typeof elem === "string")
-    .map((elem) => roles[elem]);
 
-  const result: Script = input.filter((elem) => typeof elem !== "string");
+  const inputResolvedCharacters: ResolvedCharacter[] = [];
+  const result: Script = [];
 
-  const groupedCharacters = groupCharactersByTeam(inputResolvedChaaracters);
+  const isString = input.some((elem) => isElemString(elem));
+  const isScriptCharacter = input.some((elem) => isElemScriptCharacter(elem));
+
+  if (isString) {
+    for (const elem of input) {
+      if (isElemString(elem)) {
+        inputResolvedCharacters.push(roles[elem]);
+      } else {
+        result.push(elem);
+      }
+    }
+  } else if (isScriptCharacter) {
+    for (const elem of input) {
+      const [checked, scriptCharacter] = isElemScriptCharacter(elem);
+      if (checked) {
+        inputResolvedCharacters.push(roles[scriptCharacter.id]);
+      } else {
+        result.push(elem);
+      }
+    }
+  }
+
+  const groupedCharacters = groupCharactersByTeam(inputResolvedCharacters);
 
   const handlePerGroup = (resolvedCharacters: ResolvedCharacter[]) => {
     sortGroupedCharacters(resolvedCharacters).forEach((id) => result.push(id));
@@ -200,4 +225,16 @@ function containsAbilityPhrase(
  */
 function splitIntoTokens(input: string): string[] {
   return input.split(/(\s+|,)/).filter((token) => token.trim() !== "");
+}
+
+function isElemString(se: ScriptElement) {
+  return typeof se === "string";
+}
+
+function isElemScriptCharacter(se: ScriptElement): [boolean, ScriptCharacter] {
+  const scriptCharacter = se as ScriptCharacter;
+  return [
+    scriptCharacter !== undefined && scriptCharacter.id !== undefined,
+    scriptCharacter,
+  ];
 }
